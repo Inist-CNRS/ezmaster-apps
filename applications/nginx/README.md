@@ -1,1 +1,1 @@
-# ezmaster-nginx@1.0.2
+# ezmaster-nginx@1.0.3
