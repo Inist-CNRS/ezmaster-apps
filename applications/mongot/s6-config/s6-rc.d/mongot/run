@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 set -e
 
 echo "[init] Waiting for mongod to be ready..."
@@ -8,5 +8,5 @@ done
 echo "[init] mongod is ready."
  
 exec /mongot-community/mongot \
-  --config /mongot-community/config.default.yml 2>&1 \
-  | awk '{ print "[mongot] " $0; fflush() }'
+  --config /mongot-community/config.default.yml \
+  > >(awk '{ print "[mongot] " $0; fflush() }') 2>&1
