@@ -20,7 +20,7 @@ COPY --from=mongot-base /mongot-community /mongot-community
 
 # Créer les répertoires
 RUN mkdir -p \
-    /data/db \
+    /data/mongodb \
     /data/mongot \
     /var/log/mongodb \
     && chown -R mongodb:mongodb \
