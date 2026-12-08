@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 mkdir -p /data/mongodb
-exec mongod --config /etc/mongod.conf 2>&1 \
-  | awk '{ print "[mongod] " $0; fflush() }'
+exec mongod --config /etc/mongod.conf \
+  > >(awk '{ print "[mongod] " $0; fflush() }') 2>&1
